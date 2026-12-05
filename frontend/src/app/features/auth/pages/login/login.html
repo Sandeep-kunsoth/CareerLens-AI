@@ -1,0 +1,46 @@
+<section class="auth-card" aria-labelledby="login-title">
+  <p class="eyebrow">WELCOME BACK</p>
+  <h1 id="login-title">Sign in</h1>
+  <p>Continue building a clearer path to your next role.</p>
+
+  @if (error()) {
+    <div class="alert" role="alert">{{ error() }}</div>
+  }
+
+  <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <label for="email">Email address</label>
+    <input id="email" type="email" formControlName="email" autocomplete="email" required>
+    @if (form.controls.email.touched && form.controls.email.invalid) {
+      <small class="field-error">Enter a valid email address.</small>
+    }
+
+    <label for="password">Password</label>
+    <div class="password-field">
+      <input id="password" [type]="passwordVisible() ? 'text' : 'password'" formControlName="password" autocomplete="current-password" required>
+      <button
+        class="password-toggle"
+        type="button"
+        [attr.aria-label]="passwordVisible() ? 'Hide password' : 'Show password'"
+        [attr.aria-pressed]="passwordVisible()"
+        (click)="togglePasswordVisibility()"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" />
+          <circle cx="12" cy="12" r="3" />
+          @if (passwordVisible()) {
+            <path d="m3 3 18 18" />
+          }
+        </svg>
+      </button>
+    </div>
+    @if (form.controls.password.touched && form.controls.password.invalid) {
+      <small class="field-error">Enter your password.</small>
+    }
+
+    <button class="button" type="submit" [disabled]="submitting()">
+      {{ submitting() ? 'Signing in…' : 'Sign in' }}
+    </button>
+  </form>
+
+  <p class="switch-link">New to CareerLens? <a routerLink="/register">Create an account</a></p>
+</section>

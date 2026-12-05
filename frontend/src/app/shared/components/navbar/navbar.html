@@ -1,0 +1,16 @@
+<header class="topbar">
+  <a class="brand" routerLink="/">
+    <img src="logo.svg" alt="" width="36" height="36">
+    CareerLens AI
+  </a>
+  <nav aria-label="Main navigation">
+    @if (signedIn()) {
+      <a routerLink="/dashboard">Workspace</a>
+      <span class="user-label">{{ user()?.name }}</span>
+      <button class="text-button" type="button" (click)="logout()">Sign out</button>
+    } @else {
+      <a routerLink="/login">Sign in</a>
+      <a class="button" routerLink="/register">Create account</a>
+    }
+  </nav>
+</header>

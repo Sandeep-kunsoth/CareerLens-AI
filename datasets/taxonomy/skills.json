@@ -1,0 +1,18 @@
+{
+  "skills": [
+    "Python", "Java", "C", "C++", "C#", "JavaScript", "TypeScript",
+    "HTML", "CSS", "Angular", "React", "Vue.js", "Next.js", "Svelte",
+    "Bootstrap", "Tailwind CSS", "Node.js", "Express.js", "FastAPI",
+    "Flask", "Django", "Spring Boot", ".NET", "ASP.NET", "MongoDB",
+    "MySQL", "PostgreSQL", "SQLite", "Redis", "Elasticsearch", "DynamoDB",
+    "SQL", "scikit-learn", "XGBoost", "LightGBM", "CatBoost", "MLflow", "TensorFlow",
+    "PyTorch", "Keras", "JAX", "spaCy", "NLTK", "Transformers",
+    "Hugging Face", "BERT", "OpenCV", "YOLO", "CNN", "AWS", "Azure",
+    "Google Cloud", "S3", "EC2", "Lambda", "Azure Functions", "BigQuery",
+    "Docker", "Kubernetes", "Terraform", "Jenkins", "GitHub Actions",
+    "GitLab CI", "CI/CD", "Linux", "NumPy", "Pandas", "Matplotlib",
+    "Seaborn", "Power BI", "Tableau", "Apache Spark", "PySpark", "Excel",
+    "Git", "GitHub", "Jira", "Postman", "pytest", "JUnit", "VS Code",
+    "REST API", "GraphQL"
+  ]
+}

@@ -1,0 +1,23 @@
+<h1>Resume details</h1>
+<p><a routerLink="/dashboard/resumes">Back to resume history</a></p>
+@let state = result | async;
+@if (state?.analysis; as analysis) {
+  <article class="panel">
+    <h2>{{ analysis.original_filename || 'Resume PDF' }}</h2>
+    <p>{{ analysis.predicted_job_category }} · {{ analysis.page_count }} pages</p>
+    <h3>Extracted skills</h3>
+    @if (analysis.detected_skills.length) {
+      <ul>
+        @for (skill of analysis.detected_skills; track skill.name) {
+          <li>{{ skill.name }} · {{ skill.category }}</li>
+        }
+      </ul>
+    } @else {
+      <p>No skills were detected in this document.</p>
+    }
+  </article>
+} @else if (state?.error; as message) {
+  <p class="alert" role="alert">{{ message }}</p>
+} @else {
+  <p role="status">Loading resume analysis…</p>
+}

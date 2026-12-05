@@ -1,0 +1,17 @@
+services:
+  api:
+    build:
+      context: ./backend
+    env_file:
+      - ./backend/.env
+    ports:
+      - "127.0.0.1:${API_PORT:-8000}:8000"
+  mongo:
+    profiles:
+      - local
+    image: mongo:8.0
+    volumes:
+      - mongo-data:/data/db
+
+volumes:
+  mongo-data:

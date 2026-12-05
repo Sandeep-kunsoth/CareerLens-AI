@@ -1,0 +1,24 @@
+<div
+  class="speedometer"
+  [class.compact]="compact()"
+  [class.low]="score() < 60"
+  [class.mid]="score() >= 60 && score() < 80"
+  [class.high]="score() >= 80"
+  role="img"
+  [attr.aria-label]="'Heuristic ATS readiness score: ' + score() + ' out of 100'"
+>
+  <svg class="meter" viewBox="0 0 240 140" aria-hidden="true">
+    <path class="meter-track" d="M 20 120 A 100 100 0 0 1 220 120" pathLength="100" />
+    <path
+      class="meter-value"
+      d="M 20 120 A 100 100 0 0 1 220 120"
+      pathLength="100"
+      [attr.stroke-dasharray]="dashArray()"
+    />
+  </svg>
+  <div class="score-value">
+    <strong>{{ score() }}</strong>
+    <span>/ 100</span>
+  </div>
+  <div class="meter-labels" aria-hidden="true"><span>0</span><span>100</span></div>
+</div>

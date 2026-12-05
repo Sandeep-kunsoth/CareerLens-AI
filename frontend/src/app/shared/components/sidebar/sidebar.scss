@@ -1,0 +1,7 @@
+nav { display: flex; flex-direction: column; gap: 0.25rem; }
+a { padding: 0.6rem 0.75rem; border-radius: 0.5rem; text-decoration: none; white-space: nowrap; }
+a:hover, .active { background: var(--tint); color: var(--ink); }
+.active { font-weight: 700; }
+@media (max-width: 700px) {
+  nav { flex-direction: row; overflow-x: auto; }
+}

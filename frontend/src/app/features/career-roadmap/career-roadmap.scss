@@ -1,0 +1,27 @@
+.page-heading h1 { margin-top: 0.35rem; }
+.roadmap-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.7rem; margin-top: 1.5rem; }
+.roadmap-form button { width: fit-content; margin-top: 0.35rem; }
+.roadmap-content { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; margin-top: 1.5rem; }
+.roadmap-header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.roadmap-header h2 { font-size: 1.4rem; }
+.completion { width: min(100%, 20rem); display: grid; gap: 0.35rem; }
+.completion strong { color: var(--accent); font-size: 1.7rem; }
+.completion span, .completion progress { width: 100%; }
+.roadmap-content > h2 { margin-top: 0.8rem; font-size: 1.25rem; }
+.roadmap-skill { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.6rem; }
+.skill-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
+.skill-heading h3 { margin: 0.35rem 0 0; }
+.priority { width: fit-content; padding: 0.2rem 0.5rem; border-radius: 2rem; background: var(--tint); color: var(--accent); font-size: 0.75rem; text-transform: capitalize; }
+.priority.preferred { background: #f0eef9; color: #514783; }
+.progress-edit { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; padding-top: 0.75rem; border-top: 1px solid var(--border); }
+.progress-edit select { width: auto; min-width: 9rem; }
+.check-label { display: inline-flex; align-items: center; gap: 0.4rem; }
+.progress-edit small { flex-basis: 100%; color: var(--muted); }
+.text-link { font-weight: 700; }
+.alert { padding: 0.8rem; border-radius: 0.5rem; background: #fff0ef; color: #8d2929; }
+@media (max-width: 640px) {
+  .roadmap-header, .skill-heading { align-items: flex-start; flex-direction: column; }
+  .progress-edit { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .progress-edit select, .progress-edit button { width: 100%; }
+  .progress-edit small { overflow-wrap: anywhere; }
+}

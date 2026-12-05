@@ -1,0 +1,63 @@
+<section class="page-heading">
+  <p class="eyebrow">CAREER WHAT-IF</p>
+  <h1>Explore a skill scenario</h1>
+  <p>Model how proposed skills affect explicit coverage for a target role.</p>
+</section>
+
+@if (!analysis()) {
+  <div class="panel empty-state">
+    <p>Analyze a resume first so the simulation can use your normalized skills.</p>
+    <a class="button" routerLink="/dashboard/resumes/upload">Analyze a resume</a>
+  </div>
+} @else {
+  <section class="panel simulator-form">
+    <label for="target-job">Target job</label>
+    <select id="target-job" [value]="selectedJobId()" (change)="setJob($event)" [disabled]="loadingJobs()">
+      @for (job of jobs(); track job.job_id) {
+        <option [value]="job.job_id">{{ job.title }} · {{ job.experience_level }}</option>
+      }
+    </select>
+    <p class="demo-note">Roles are synthetic demonstration data, not real vacancies.</p>
+
+    <label for="proposed-skills">Hypothetical additional skills</label>
+    <textarea
+      id="proposed-skills"
+      rows="4"
+      [value]="proposedSkillsText()"
+      (input)="setProposedSkills($event)"
+      aria-describedby="hypothetical-note"
+      placeholder="Enter skills separated by commas or new lines"
+    ></textarea>
+    <small id="hypothetical-note">These are hypothetical additions, not verified proficiency. The simulation changes skill coverage only; semantic similarity is excluded.</small>
+
+    @if (error()) { <div class="alert" role="alert">{{ error() }}</div> }
+    <button class="button" type="button" [disabled]="submitting() || !selectedJobId()" (click)="runSimulation()">
+      {{ submitting() ? 'Simulating…' : 'Run simulation' }}
+    </button>
+  </section>
+
+  @if (result(); as simulation) {
+    <section class="simulation-results" aria-live="polite">
+      <div class="section-title">
+        <div><p class="eyebrow">SCENARIO RESULT</p><h2>{{ simulation.job_title }}</h2></div>
+        <p>{{ simulation.explanation }}</p>
+      </div>
+      <div class="score-grid">
+        <article class="panel"><span>Current compatibility</span><strong>{{ simulation.current_score | number:'1.0-1' }}%</strong></article>
+        <article class="panel"><span>With proposed skills</span><strong>{{ simulation.simulated_score | number:'1.0-1' }}%</strong></article>
+        <article class="panel"><span>Score difference</span><strong>{{ simulation.score_difference | number:'1.0-1' }} points</strong></article>
+      </div>
+      <div class="panel coverage-row">
+        <p>Required coverage: {{ simulation.required_skill_coverage_before | number:'1.0-0' }}% → {{ simulation.required_skill_coverage_after | number:'1.0-0' }}%</p>
+        @if (simulation.preferred_skill_coverage_before !== null && simulation.preferred_skill_coverage_after !== null) {
+          <p>Preferred coverage: {{ simulation.preferred_skill_coverage_before | number:'1.0-0' }}% → {{ simulation.preferred_skill_coverage_after | number:'1.0-0' }}%</p>
+        }
+      </div>
+      <div class="gap-grid">
+        <article class="panel"><h3>Newly matched</h3><p>{{ simulation.newly_matched_skills.length ? simulation.newly_matched_skills.join(', ') : 'None' }}</p></article>
+        <article class="panel"><h3>Remaining skill gaps</h3><p>{{ simulation.remaining_missing_skills.length ? simulation.remaining_missing_skills.join(', ') : 'None' }}</p></article>
+      </div>
+      <p class="notice">Score basis: skill coverage only. This is not a probability of employment or a verification of proficiency.</p>
+    </section>
+  }
+}

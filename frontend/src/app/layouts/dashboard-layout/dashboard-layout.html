@@ -1,0 +1,18 @@
+<a class="skip-link" href="#main-content">Skip to content</a>
+<app-navbar />
+<div class="dashboard-shell">
+  <app-sidebar />
+  <main id="main-content" class="content">
+    @if (workspaceError(); as error) {
+      <div class="alert" role="alert">
+        <p>{{ error }}</p>
+        <button class="button" type="button" [disabled]="retrying()" (click)="retry()">Retry workspace</button>
+      </div>
+    } @else if (retrying()) {
+      <p role="status">Loading workspace…</p>
+    } @else {
+      <router-outlet />
+    }
+  </main>
+</div>
+<app-footer />

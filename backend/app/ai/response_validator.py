@@ -1,0 +1,1 @@
+"""Response validator scaffold."""

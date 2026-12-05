@@ -1,0 +1,122 @@
+[
+  {
+    "job_id": "demo-python-developer",
+    "title": "Python Developer (Entry Level, Demo)",
+    "company": "CareerLens Synthetic Demo",
+    "job_description": "Build and test Python web services, implement REST APIs with FastAPI, and work with relational data. This sample role is designed for an entry-level portfolio.",
+    "required_skills": ["Python", "FastAPI", "SQL"],
+    "preferred_skills": ["PostgreSQL", "Docker", "Git"],
+    "experience_level": "entry_level",
+    "location": "Remote (synthetic demo)",
+    "employment_type": "full_time",
+    "is_synthetic": true
+  },
+  {
+    "job_id": "demo-java-developer",
+    "title": "Java Developer (Entry Level, Demo)",
+    "company": "CareerLens Synthetic Demo",
+    "job_description": "Develop Java services with Spring Boot, design REST API endpoints, and write maintainable automated tests. Suitable for an entry-level learning project.",
+    "required_skills": ["Java", "Spring Boot", "REST API"],
+    "preferred_skills": ["SQL", "Docker", "Git"],
+    "experience_level": "entry_level",
+    "location": "Remote (synthetic demo)",
+    "employment_type": "full_time",
+    "is_synthetic": true
+  },
+  {
+    "job_id": "demo-frontend-developer",
+    "title": "Frontend Developer (Entry Level, Demo)",
+    "company": "CareerLens Synthetic Demo",
+    "job_description": "Create responsive browser interfaces with HTML, CSS, and JavaScript. Collaborate on reusable components and accessible user experiences in a sample frontend project.",
+    "required_skills": ["HTML", "CSS", "JavaScript"],
+    "preferred_skills": ["TypeScript", "Angular", "React"],
+    "experience_level": "entry_level",
+    "location": "Remote (synthetic demo)",
+    "employment_type": "full_time",
+    "is_synthetic": true
+  },
+  {
+    "job_id": "demo-backend-developer",
+    "title": "Backend Developer (Entry Level, Demo)",
+    "company": "CareerLens Synthetic Demo",
+    "job_description": "Implement Python backend APIs, connect services to PostgreSQL, and document request and response contracts. Practice service testing and reliable error handling.",
+    "required_skills": ["Python", "FastAPI", "PostgreSQL"],
+    "preferred_skills": ["Docker", "Redis", "REST API"],
+    "experience_level": "entry_level",
+    "location": "Remote (synthetic demo)",
+    "employment_type": "full_time",
+    "is_synthetic": true
+  },
+  {
+    "job_id": "demo-full-stack-developer",
+    "title": "Full Stack Developer (Entry Level, Demo)",
+    "company": "CareerLens Synthetic Demo",
+    "job_description": "Build a small web application using JavaScript, TypeScript, React, and Node.js. Connect the user interface to APIs and persist application data.",
+    "required_skills": ["JavaScript", "TypeScript", "React", "Node.js"],
+    "preferred_skills": ["PostgreSQL", "Docker", "Git"],
+    "experience_level": "entry_level",
+    "location": "Remote (synthetic demo)",
+    "employment_type": "full_time",
+    "is_synthetic": true
+  },
+  {
+    "job_id": "demo-machine-learning-engineer",
+    "title": "Machine Learning Engineer (Entry Level, Demo)",
+    "company": "CareerLens Synthetic Demo",
+    "job_description": "Prepare data with Python and NumPy, train baseline models with scikit-learn, and evaluate model behavior. Package a reproducible experiment for a portfolio.",
+    "required_skills": ["Python", "NumPy", "scikit-learn"],
+    "preferred_skills": ["PyTorch", "TensorFlow", "MLflow"],
+    "experience_level": "entry_level",
+    "location": "Remote (synthetic demo)",
+    "employment_type": "full_time",
+    "is_synthetic": true
+  },
+  {
+    "job_id": "demo-data-analyst",
+    "title": "Data Analyst (Entry Level, Demo)",
+    "company": "CareerLens Synthetic Demo",
+    "job_description": "Query structured datasets with SQL, analyze results with Python and Pandas, and prepare clear reports using spreadsheet and visualization tools.",
+    "required_skills": ["SQL", "Python", "Pandas"],
+    "preferred_skills": ["Excel", "Power BI", "Tableau"],
+    "experience_level": "entry_level",
+    "location": "Remote (synthetic demo)",
+    "employment_type": "full_time",
+    "is_synthetic": true
+  },
+  {
+    "job_id": "demo-data-scientist",
+    "title": "Data Scientist (Entry Level, Demo)",
+    "company": "CareerLens Synthetic Demo",
+    "job_description": "Explore datasets with Python, SQL, and Pandas; build baseline statistical and machine-learning models; and communicate the limitations of evaluation results.",
+    "required_skills": ["Python", "SQL", "Pandas", "scikit-learn"],
+    "preferred_skills": ["NumPy", "TensorFlow", "PyTorch"],
+    "experience_level": "entry_level",
+    "location": "Remote (synthetic demo)",
+    "employment_type": "full_time",
+    "is_synthetic": true
+  },
+  {
+    "job_id": "demo-ai-engineer",
+    "title": "AI Engineer (Entry Level, Demo)",
+    "company": "CareerLens Synthetic Demo",
+    "job_description": "Prototype an AI-enabled service with Python and PyTorch, experiment with transformer-based models, and expose a documented API for a portfolio application.",
+    "required_skills": ["Python", "PyTorch", "Transformers"],
+    "preferred_skills": ["Hugging Face", "FastAPI", "Docker"],
+    "experience_level": "entry_level",
+    "location": "Remote (synthetic demo)",
+    "employment_type": "full_time",
+    "is_synthetic": true
+  },
+  {
+    "job_id": "demo-devops-engineer",
+    "title": "DevOps Engineer (Entry Level, Demo)",
+    "company": "CareerLens Synthetic Demo",
+    "job_description": "Work with Linux, Docker, and CI/CD pipelines to automate build and deployment steps. Explore cloud infrastructure and container orchestration in a sample environment.",
+    "required_skills": ["Linux", "Docker", "CI/CD"],
+    "preferred_skills": ["AWS", "Kubernetes", "Terraform"],
+    "experience_level": "entry_level",
+    "location": "Remote (synthetic demo)",
+    "employment_type": "full_time",
+    "is_synthetic": true
+  }
+]

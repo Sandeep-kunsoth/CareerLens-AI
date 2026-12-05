@@ -1,0 +1,76 @@
+<section class="auth-card" aria-labelledby="register-title">
+  <p class="eyebrow">YOUR NEXT CHAPTER</p>
+  <h1 id="register-title">Create your account</h1>
+  <p>Set up your private career workspace.</p>
+
+  @if (error()) {
+    <div class="alert" role="alert">{{ error() }}</div>
+  }
+
+  <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <label for="full-name">Full name</label>
+    <input id="full-name" type="text" formControlName="fullName" autocomplete="name" maxlength="120" required>
+    @if (form.controls.fullName.touched && form.controls.fullName.invalid) {
+      <small class="field-error">Enter your name (up to 120 characters).</small>
+    }
+
+    <label for="email">Email address</label>
+    <input id="email" type="email" formControlName="email" autocomplete="email" required>
+    @if (form.controls.email.touched && form.controls.email.invalid) {
+      <small class="field-error">Enter a valid email address.</small>
+    }
+
+    <label for="password">Password</label>
+    <div class="password-field">
+      <input id="password" [type]="passwordVisible() ? 'text' : 'password'" formControlName="password" autocomplete="new-password" maxlength="128" required>
+      <button
+        class="password-toggle"
+        type="button"
+        [attr.aria-label]="passwordVisible() ? 'Hide password' : 'Show password'"
+        [attr.aria-pressed]="passwordVisible()"
+        (click)="togglePasswordVisibility()"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" />
+          <circle cx="12" cy="12" r="3" />
+          @if (passwordVisible()) {
+            <path d="m3 3 18 18" />
+          }
+        </svg>
+      </button>
+    </div>
+    <small>At least 12 characters, using 3 of: lowercase, uppercase, number, symbol.</small>
+    @if (form.controls.password.touched && form.controls.password.hasError('weakPassword')) {
+      <small class="field-error">Choose a longer password with at least three character types.</small>
+    }
+
+    <label for="confirmation">Confirm password</label>
+    <div class="password-field">
+      <input id="confirmation" [type]="confirmationVisible() ? 'text' : 'password'" formControlName="confirmation" autocomplete="new-password" required>
+      <button
+        class="password-toggle"
+        type="button"
+        [attr.aria-label]="confirmationVisible() ? 'Hide password' : 'Show password'"
+        [attr.aria-pressed]="confirmationVisible()"
+        (click)="toggleConfirmationVisibility()"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" />
+          <circle cx="12" cy="12" r="3" />
+          @if (confirmationVisible()) {
+            <path d="m3 3 18 18" />
+          }
+        </svg>
+      </button>
+    </div>
+    @if (form.controls.confirmation.touched && form.hasError('passwordMismatch')) {
+      <small class="field-error">Passwords do not match.</small>
+    }
+
+    <button class="button" type="submit" [disabled]="submitting()">
+      {{ submitting() ? 'Creating account…' : 'Create account' }}
+    </button>
+  </form>
+
+  <p class="switch-link">Already registered? <a routerLink="/login">Sign in</a></p>
+</section>

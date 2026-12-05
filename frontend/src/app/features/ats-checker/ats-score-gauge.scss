@@ -1,0 +1,19 @@
+:host { display: block; width: 100%; }
+.speedometer { position: relative; width: min(100%, 22rem); margin-inline: auto; padding-bottom: 0.3rem; }
+.meter { display: block; width: 100%; overflow: visible; }
+.meter-track, .meter-value { fill: none; stroke-width: 13; stroke-linecap: round; }
+.meter-track { stroke: #e3ebe5; }
+.meter-value { stroke: #ad433a; transition: stroke-dasharray 250ms ease; }
+.mid .meter-value { stroke: #bd7a21; }
+.high .meter-value { stroke: var(--accent); }
+.score-value { position: absolute; inset: 56% 0 auto; display: flex; align-items: baseline; justify-content: center; gap: 0.3rem; color: var(--ink); }
+.score-value strong { font-size: clamp(2.7rem, 7vw, 3.5rem); line-height: 1; }
+.score-value span { color: var(--muted); font-weight: 650; }
+.meter-labels { display: flex; justify-content: space-between; margin: -0.15rem 0.55rem 0; color: var(--muted); font-size: 0.75rem; }
+.compact { max-width: 14rem; }
+.compact .score-value { top: 57%; }
+.compact .score-value strong { font-size: 2.4rem; }
+.compact .meter-track, .compact .meter-value { stroke-width: 15; }
+@media (max-width: 420px) {
+  .speedometer:not(.compact) { max-width: 18rem; }
+}

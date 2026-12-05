@@ -1,0 +1,37 @@
+<h1>Skill tracking</h1>
+<p>Progress is self-reported and does not verify proficiency.</p>
+@if (error()) { <div class="alert" role="alert">{{ error() }}</div> }
+
+@if (workspace.roadmapStatus(); as status) {
+  <section class="panel progress-summary">
+    <div><strong>{{ status.completion_percentage | number:'1.0-0' }}%</strong><span>completion</span></div>
+    <p>{{ status.completed_skills }} completed · {{ status.learning_skills }} learning · {{ status.planned_skills }} planned</p>
+    <progress [value]="status.completion_percentage" max="100">{{ status.completion_percentage }}%</progress>
+    <small>Completion is self-reported. Proficiency verified: {{ status.proficiency_verified ? 'yes' : 'no' }}.</small>
+  </section>
+}
+
+@if (workspace.progress(); as progress) {
+  <section class="progress-list">
+    <h2>Roadmap skills</h2>
+    @for (skill of progress.skills; track skill.skill_name) {
+      <article class="panel progress-item">
+        <div><h3>{{ skill.skill_name }}</h3><span class="status">{{ skill.status }}</span></div>
+        <p>Milestone {{ skill.milestone_completed ? 'completed' : 'not completed' }}</p>
+        @if (skill.status === 'completed' || skill.milestone_completed) {
+          <small>Self-reported · proficiency not verified</small>
+        }
+      </article>
+    } @empty {
+      <div class="panel"><p>This roadmap has no recommended skills to track.</p></div>
+    }
+  </section>
+  <a class="button" routerLink="/dashboard/roadmap">Update roadmap progress</a>
+} @else if (loading()) {
+  <div class="panel" aria-live="polite">Loading your saved skill progress…</div>
+} @else {
+  <div class="panel empty-state">
+    <p>You have no saved roadmap.</p>
+    <a class="button" routerLink="/dashboard/roadmap">Create a roadmap</a>
+  </div>
+}

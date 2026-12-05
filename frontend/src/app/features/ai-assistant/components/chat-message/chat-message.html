@@ -1,0 +1,12 @@
+<article class="message" [class.user-message]="role() === 'user'" [attr.aria-label]="role() + ' message'">
+  <p class="message-role">{{ role() === 'user' ? 'You' : 'CareerLens AI' }}</p>
+  <p class="message-text">{{ text() }}</p>
+  @if (role() === 'assistant' && contextSources().length) {
+    <p class="message-sources">
+      Context used:
+      @for (source of contextSources(); track source) {
+        <span>{{ contextLabel(source) }}</span>
+      }
+    </p>
+  }
+</article>

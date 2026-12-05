@@ -1,0 +1,10 @@
+<nav aria-label="Dashboard navigation">
+  @for (item of links; track item.path) {
+    <a
+      [routerLink]="item.path"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: item.path === '/dashboard' }"
+      ariaCurrentWhenActive="page"
+    >{{ item.label }}</a>
+  }
+</nav>

@@ -1,0 +1,57 @@
+:host { display: block; }
+.ats-checker { display: grid; gap: 1.25rem; }
+.section-heading { max-width: 54rem; }
+.section-heading h1, .section-heading h2, .results-header h2 { margin-top: 0.3rem; font-size: clamp(1.7rem, 3vw, 2.2rem); }
+.upload-zone { display: flex; align-items: center; gap: 1rem; padding: 1rem; border: 1px dashed #9ab4a5; border-radius: 0.8rem; background: var(--canvas); transition: border-color 140ms ease, background-color 140ms ease; }
+.upload-zone.dragging { border-color: var(--accent); background: var(--tint); }
+.upload-icon { display: grid; flex: 0 0 3rem; aspect-ratio: 1; place-items: center; border-radius: 0.7rem; background: var(--tint); color: var(--accent); font-size: 0.75rem; font-weight: 850; }
+.upload-copy { flex: 1; min-width: 0; }
+.upload-copy strong { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.upload-copy p { margin: 0.2rem 0 0; font-size: 0.88rem; }
+.visually-hidden { position: absolute; width: 1px !important; min-height: 1px !important; height: 1px; padding: 0; border: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+.analyze-button { justify-self: start; gap: 0.55rem; }
+.spinner { width: 1rem; height: 1rem; border: 2px solid #ffffff80; border-top-color: white; border-radius: 50%; animation: spin 750ms linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.results { display: grid; gap: 1.25rem; margin-top: 1rem; padding-top: 1.5rem; border-top: 1px solid var(--border); }
+.results-header { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; }
+.weight-note { margin: 0; font-size: 0.82rem; text-align: right; }
+.results-grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); align-items: start; gap: 1rem; }
+.score-panel { display: grid; justify-items: center; gap: 0.85rem; }
+.score-label { margin: 0; font-weight: 750; }
+.disclaimer { margin: 0; font-size: 0.85rem; }
+.score-unavailable { text-align: center; }
+.category-heading { justify-self: start; margin-top: 0.5rem; font-size: 1.1rem; }
+.category-list { display: grid; width: 100%; gap: 0.85rem; }
+.category-score { display: grid; gap: 0.25rem; }
+.category-title { display: flex; justify-content: space-between; gap: 0.75rem; font-size: 0.85rem; }
+.category-score progress { width: 100%; height: 0.55rem; }
+.category-score p { margin: 0; font-size: 0.8rem; }
+.category-score small, .issue small { color: var(--muted); overflow-wrap: anywhere; }
+.category-detail { font-size: 0.78rem; }
+.category-detail ul { margin: 0.2rem 0 0; padding-left: 1.15rem; overflow-wrap: anywhere; }
+.diagnostics { display: grid; gap: 0.65rem; }
+.diagnostics h2 { font-size: 1.1rem; }
+.diagnostic { padding: 0.85rem 1rem; }
+.diagnostic summary { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; font-weight: 700; cursor: pointer; }
+.diagnostic p { margin: 0.7rem 0 0; }
+.diagnostic ul { margin: 0.5rem 0 0; padding-left: 1.2rem; }
+.diagnostic-value { color: var(--ink); font-weight: 700; }
+.status-tag { padding: 0.15rem 0.45rem; border-radius: 2rem; background: var(--tint); color: var(--accent); font-size: 0.7rem; text-transform: capitalize; white-space: nowrap; }
+.status-tag.unavailable { background: #f0f1f0; color: var(--muted); }
+.issue { padding: 0.9rem 1rem; box-shadow: none; }
+.issue .issue-severity { margin: 0 0 0.25rem; color: var(--accent); font-size: 0.7rem; font-weight: 800; text-transform: uppercase; }
+.issue h3 { font-size: 1rem; }
+.issue .suggestion { color: var(--ink); }
+.severity-high { border-left: 4px solid #ad433a; }
+.severity-warning { border-left: 4px solid #c78832; }
+.severity-info { border-left: 4px solid #51806b; }
+.empty-state h2 { font-size: 1.05rem; }
+@media (max-width: 760px) {
+  .results-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 650px) {
+  .upload-zone { align-items: flex-start; flex-wrap: wrap; }
+  .upload-zone .button { width: 100%; }
+  .results-header { align-items: flex-start; flex-direction: column; }
+  .weight-note { text-align: left; }
+}

@@ -1,0 +1,72 @@
+<section class="page-heading">
+  <p class="eyebrow">PERSONALIZED GUIDANCE</p>
+  <h1>AI Career Assistant</h1>
+  <p>Get practical career advice grounded in your saved CareerLens roadmap when available.</p>
+</section>
+
+<section class="assistant-disclosure" aria-label="AI privacy and data use">
+  <strong>What is shared</strong>
+  <p>Your question and, when selected, saved roadmap role, normalized resume-listed skills, skill gaps, and self-reported progress are sent to Groq Cloud to generate a reply. Raw resume text, your name, email, passwords, tokens, and chat history are not sent or stored by CareerLens.</p>
+  <p>Resume-listed skills are not independently verified. Completed milestones are self-reported, not proof of proficiency.</p>
+</section>
+
+<section class="assistant-panel" aria-label="Career assistant conversation">
+  <div class="conversation" aria-live="polite" aria-relevant="additions text">
+    @for (message of messages(); track $index) {
+      <app-chat-message
+        [role]="message.role"
+        [text]="message.text"
+        [contextSources]="message.contextSources ?? []"
+      />
+    }
+    @if (sending()) {
+      <p class="loading-message" role="status">Thinking through your question…</p>
+    }
+  </div>
+
+  @if (error()) {
+    <div class="alert" role="alert">{{ error() }}</div>
+  }
+
+  <div class="suggestions" aria-label="Suggested questions">
+    @for (question of suggestions; track question) {
+      <button
+        class="suggestion"
+        type="button"
+        [disabled]="sending()"
+        (click)="sendSuggestion(question)"
+      >{{ question }}</button>
+    }
+  </div>
+
+  <div class="composer">
+    <label for="assistant-message">Your question</label>
+    <textarea
+      id="assistant-message"
+      rows="3"
+      maxlength="2000"
+      [value]="draft()"
+      (input)="setDraft($event)"
+      (keydown)="onComposerKeydown($event)"
+      [disabled]="sending()"
+      placeholder="Ask a career question…"
+      aria-describedby="assistant-privacy"
+    ></textarea>
+    <div class="composer-footer">
+      <small id="assistant-privacy">
+        @if (roadmapId()) {
+          Your saved roadmap will be used as career context.
+        } @else {
+          No saved roadmap is selected; the answer will use general guidance only.
+        }
+        Press Enter to send, or Shift+Enter for a new line.
+      </small>
+      <button
+        class="button"
+        type="button"
+        [disabled]="sending() || !draft().trim()"
+        (click)="send()"
+      >{{ sending() ? 'Sending…' : 'Send question' }}</button>
+    </div>
+  </div>
+</section>

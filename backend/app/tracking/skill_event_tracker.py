@@ -1,0 +1,1 @@
+"""Skill event tracker scaffold."""

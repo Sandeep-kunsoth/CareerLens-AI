@@ -1,0 +1,9 @@
+.profile-card { display: flex; align-items: center; gap: 1rem; margin-top: 1.5rem; }
+.profile-card h2 { font-size: 1.3rem; }
+.profile-card > div:last-child { margin-left: auto; }
+.profile-card small { color: var(--muted); }
+.alert { margin-top: 1rem; padding: 0.8rem; border-radius: 0.5rem; background: #fff0ef; color: #8d2929; }
+@media (max-width: 600px) {
+  .profile-card { align-items: flex-start; flex-direction: column; }
+  .profile-card > div:last-child { margin-left: 0; }
+}

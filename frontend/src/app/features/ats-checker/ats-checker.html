@@ -1,0 +1,192 @@
+<section class="ats-checker" aria-labelledby="ats-heading">
+  <div class="section-heading">
+    <p class="eyebrow">RESUME READINESS</p>
+    @if (pageTitle()) {
+      <h1 id="ats-heading">ATS Resume Checker</h1>
+    } @else {
+      <h2 id="ats-heading">ATS Resume Checker</h2>
+    }
+    <p>Review your resume's structure, skills, achievements, and contact details using evidence from the PDF text.</p>
+  </div>
+
+  <div
+    class="upload-zone"
+    [class.dragging]="dragging()"
+    (dragover)="onDragOver($event)"
+    (dragleave)="onDragLeave($event)"
+    (drop)="onDrop($event)"
+    aria-label="PDF resume upload area"
+  >
+    <input
+      #resumeFile
+      class="visually-hidden"
+      type="file"
+      accept=".pdf,application/pdf"
+      tabindex="-1"
+      (change)="onFileSelected($event)"
+      aria-label="Choose a PDF resume"
+    >
+    <div class="upload-icon" aria-hidden="true">PDF</div>
+    <div class="upload-copy">
+      <strong>{{ selectedFile()?.name ?? 'Drop your resume here' }}</strong>
+      <p>{{ selectedFile() ? 'PDF selected' : 'PDF only · Up to 5 MB · Your file is analyzed but not saved' }}</p>
+    </div>
+    <button class="button secondary" type="button" (click)="chooseFile(resumeFile)">Upload Resume</button>
+  </div>
+
+  @if (error()) {
+    <div class="alert" role="alert">{{ error() }}</div>
+  }
+
+  <button
+    class="button analyze-button"
+    type="button"
+    [disabled]="!selectedFile() || loading()"
+    (click)="analyze()"
+  >
+    @if (loading()) {
+      <span class="spinner" aria-hidden="true"></span>
+      Analyzing resume…
+    } @else {
+      Analyze Resume
+    }
+  </button>
+
+  @if (result(); as analysis) {
+    <section class="results" aria-labelledby="results-heading" aria-live="polite">
+      <div class="results-header">
+        <div>
+          <p class="eyebrow">YOUR RESUME REVIEW</p>
+          <h2 id="results-heading">ATS readiness overview</h2>
+          <p>{{ analysis.interpretation }}</p>
+        </div>
+        <p class="weight-note">
+          {{ analysis.available_weight }} of {{ analysis.configured_weight }} points assessed.
+          Unavailable category points are not redistributed.
+        </p>
+      </div>
+
+      <div class="results-grid">
+        <div class="score-panel panel">
+          @if (analysis.overall_score !== null) {
+            <app-ats-score-gauge [score]="analysis.overall_score" />
+          } @else {
+            <div class="score-unavailable">
+              <h3>Score unavailable</h3>
+              <p>There was not enough supported text evidence to calculate a numeric score.</p>
+            </div>
+          }
+          <p class="score-label">Heuristic ATS-readiness score</p>
+          <p class="disclaimer">{{ analysis.disclaimer }}</p>
+
+          <h2 class="category-heading">Category scores</h2>
+          <div class="category-list">
+            @for (category of analysis.category_scores; track category.key) {
+              <div class="category-score">
+                <div class="category-title">
+                  <strong>{{ category.label }}</strong>
+                  @if (category.status === 'unavailable') {
+                    <span class="status-tag unavailable">Unavailable · no points awarded</span>
+                  } @else if (category.status === 'partial') {
+                    <span>{{ category.points_awarded }} / {{ category.weight }} points · {{ category.available_weight }} assessed</span>
+                  } @else {
+                    <span>{{ category.points_awarded }} / {{ category.weight }}</span>
+                  }
+                </div>
+                @if (category.status !== 'unavailable') {
+                  <progress [max]="category.weight" [value]="category.points_awarded ?? 0">{{ category.points_awarded }}</progress>
+                }
+                <p>{{ category.explanation }}</p>
+                @if (category.evidence.length) {
+                  <div class="category-detail">
+                    <strong>Evidence found</strong>
+                    <ul>
+                      @for (evidence of category.evidence; track evidence) {
+                        <li>{{ evidence }}</li>
+                      }
+                    </ul>
+                  </div>
+                }
+                @if (category.missing_evidence.length) {
+                  <div class="category-detail">
+                    <strong>Missing evidence</strong>
+                    <ul>
+                      @for (item of category.missing_evidence; track item) {
+                        <li>{{ item }}</li>
+                      }
+                    </ul>
+                  </div>
+                }
+                @if (category.deduction_reasons.length) {
+                  <div class="category-detail">
+                    <strong>Why points were deducted</strong>
+                    <ul>
+                      @for (reason of category.deduction_reasons; track reason) {
+                        <li>{{ reason }}</li>
+                      }
+                    </ul>
+                  </div>
+                }
+                @if (category.recommendations.length) {
+                  <div class="category-detail">
+                    <strong>Recommendations</strong>
+                    <ul>
+                      @for (recommendation of category.recommendations; track recommendation) {
+                        <li>{{ recommendation }}</li>
+                      }
+                    </ul>
+                  </div>
+                }
+              </div>
+            }
+          </div>
+        </div>
+
+        <div class="diagnostics">
+          <h2>Resume checks</h2>
+          @for (check of analysis.checks; track check.key) {
+            <details class="diagnostic panel">
+              <summary>
+                <span>{{ check.label }}</span>
+                <span class="status-tag" [class.unavailable]="check.status === 'unavailable'">{{ check.status }}</span>
+              </summary>
+              @if (check.value) {
+                <p class="diagnostic-value">{{ check.value }}</p>
+              }
+              <p>{{ check.explanation }}</p>
+              @if (check.suggestions.length) {
+                <ul>
+                  @for (suggestion of check.suggestions; track suggestion) {
+                    <li>{{ suggestion }}</li>
+                  }
+                </ul>
+              }
+            </details>
+          }
+
+          <h2 class="issues-heading">Issues and recommendations</h2>
+          @if (analysis.issues.length) {
+            @for (issue of analysis.issues; track issue.id) {
+              <article [class]="'issue panel severity-' + issue.severity">
+                <p class="issue-severity">{{ issue.severity }}</p>
+                <h3>{{ issue.title }}</h3>
+                <p>{{ issue.explanation }}</p>
+                @if (issue.evidence.length) {
+                  <small>Evidence: {{ issue.evidence.join(' · ') }}</small>
+                }
+                <p class="suggestion"><strong>Suggested improvement:</strong> {{ issue.suggestion }}</p>
+              </article>
+            }
+          } @else {
+            <p class="panel">No issues were detected by the available text checks.</p>
+          }
+        </div>
+      </div>
+    </section>
+  } @else {
+    <div class="empty-state panel">
+      <h2>Ready for your first check?</h2>
+      <p>Upload a PDF and select Analyze Resume. The speedometer appears only after the API returns a real numeric score.</p>
+    </div>
+  }
+</section>

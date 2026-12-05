@@ -1,0 +1,106 @@
+<section class="page-heading">
+  <p class="eyebrow">PERSONALIZED NEXT STEPS</p>
+  <h1>Career roadmap</h1>
+  <p>Required skills are prioritized before preferred skills. Learning durations and prerequisites are shown only when supplied by the backend.</p>
+</section>
+
+@if (!workspace.roadmap()) {
+  @if (!analysis()) {
+    <div class="panel empty-state">
+      <p>Analyze a resume so the roadmap can use your normalized skills.</p>
+      <a class="button" routerLink="/dashboard/resumes/upload">Analyze a resume</a>
+    </div>
+  } @else {
+    <section class="panel roadmap-form">
+      <label for="roadmap-job">Target job</label>
+      <select id="roadmap-job" [value]="selectedJobId()" (change)="setJob($event)">
+        @for (job of jobs(); track job.job_id) {
+          <option [value]="job.job_id">{{ job.title }} · {{ job.experience_level }}</option>
+        }
+      </select>
+      <small>Synthetic demonstration roles. No real vacancies are represented.</small>
+      <button class="button" type="button" [disabled]="loading() || !selectedJobId()" (click)="generate()">
+        {{ loading() ? 'Building roadmap…' : 'Generate roadmap' }}
+      </button>
+    </section>
+  }
+}
+
+@if (error()) { <div class="alert" role="alert">{{ error() }}</div> }
+
+@if (workspace.roadmap(); as roadmap) {
+  <section class="roadmap-content">
+    <div class="roadmap-header panel">
+      <div>
+        <p class="eyebrow">TARGET ROLE</p>
+        <h2>{{ roadmap.target_job_title }}</h2>
+        <p>Current compatibility: {{ roadmap.current_match_score | number:'1.0-1' }}%</p>
+      </div>
+      @if (workspace.roadmapStatus(); as status) {
+        <div class="completion">
+          <strong>{{ status.completion_percentage | number:'1.0-0' }}%</strong>
+          <span>{{ status.completed_skills }} / {{ status.total_skills }} skills self-reported complete</span>
+          <progress [value]="status.completion_percentage" max="100">{{ status.completion_percentage }}%</progress>
+        </div>
+      }
+    </div>
+
+    @if (roadmap.skills.length) {
+      <h2>Recommended skills</h2>
+      @for (recommendation of roadmap.skills; track recommendation.skill_name) {
+        <article class="panel roadmap-skill">
+          <div class="skill-heading">
+            <div>
+              <span class="priority" [class.preferred]="recommendation.requirement_type === 'preferred'">
+                {{ recommendation.requirement_type }} · {{ recommendation.priority }} priority
+              </span>
+              <h3>{{ recommendation.priority_order }}. {{ recommendation.skill_name }}</h3>
+            </div>
+            @if (recommendation.estimated_learning_duration) {
+              <span>{{ recommendation.estimated_learning_duration }}</span>
+            }
+          </div>
+          <p>{{ recommendation.reason }}</p>
+          @if (recommendation.learning_activities.length) {
+            <h4>Suggested activities</h4>
+            <ul>@for (activity of recommendation.learning_activities; track activity) { <li>{{ activity }}</li> }</ul>
+          }
+          @if (recommendation.prerequisite_skills.length) {
+            <p><strong>Prerequisites:</strong> {{ recommendation.prerequisite_skills.join(', ') }}</p>
+          }
+          <p><strong>Milestone:</strong> {{ recommendation.suggested_milestone }}</p>
+
+          @if (progressFor(recommendation.skill_name); as progress) {
+            <div class="progress-edit">
+              <label [for]="'status-' + recommendation.priority_order">Progress</label>
+              <select #skillStatus [id]="'status-' + recommendation.priority_order" [value]="progress.status"
+                (change)="milestone.checked = skillStatus.value !== 'planned' && milestone.checked">
+                <option value="planned">Planned</option>
+                <option value="learning">Learning</option>
+                <option value="completed">Completed</option>
+              </select>
+              <label class="check-label">
+                <input #milestone type="checkbox" [checked]="progress.milestone_completed" [disabled]="skillStatus.value === 'planned'">
+                Milestone completed
+              </label>
+              <button
+                class="button secondary"
+                type="button"
+                [disabled]="savingSkill() !== null"
+                (click)="saveProgress(recommendation.skill_name, skillStatus.value, milestone.checked)"
+              >
+                {{ savingSkill() === recommendation.skill_name ? 'Saving…' : 'Save progress' }}
+              </button>
+              @if (progress.completion_source === 'self_reported' || progress.milestone_completion_source === 'self_reported') {
+                <small>Completion is self-reported; proficiency is not verified.</small>
+              }
+            </div>
+          }
+        </article>
+      }
+    } @else {
+      <div class="panel empty-state"><p>No missing required or preferred skills were returned for this roadmap.</p></div>
+    }
+    <a class="text-link" routerLink="/dashboard/skills">Open skill progress overview</a>
+  </section>
+}

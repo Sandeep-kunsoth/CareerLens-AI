@@ -1,0 +1,65 @@
+<h1>Resume history</h1>
+<p><a routerLink="/dashboard/resumes/upload">Analyze a PDF</a></p>
+@if (success(); as message) {
+  <p class="success-message" role="status">{{ message }}</p>
+}
+@if (deleteError(); as message) {
+  <p class="alert" role="alert">{{ message }}</p>
+}
+@if (records().length) {
+  <div class="resume-list">
+@for (result of records(); track result.id) {
+  <article class="panel resume-item">
+    <div class="resume-item-heading">
+      <h2><a [routerLink]="['/dashboard/resumes', result.id]">{{ result.original_filename || 'Resume PDF' }}</a></h2>
+      <button
+        class="delete-button"
+        type="button"
+        [attr.aria-label]="'Delete ' + (result.original_filename || 'Resume PDF')"
+        [disabled]="deletingId() !== null"
+        (click)="requestDelete(result)"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 6h18M8 6V4h8v2m3 0-.8 14H5.8L5 6m4 4v6m6-6v6" />
+        </svg>
+      </button>
+    </div>
+    <p class="resume-metadata">{{ result.predicted_job_category }} · {{ result.created_at | date:'mediumDate' }}</p>
+  </article>
+}
+  </div>
+}
+@if (loading()) {
+  <p role="status">Loading resumes…</p>
+} @else if (error(); as message) {
+  <p class="alert" role="alert">{{ message }}</p>
+  <button class="button" type="button" (click)="loadMore()">Retry</button>
+} @else if (hasMore()) {
+  <button class="button" type="button" (click)="loadMore()">Load more</button>
+} @else if (!records().length) {
+  <div class="panel empty-state">
+    <h2>No resume history</h2>
+    <p>You have no saved analyses. Analyze a PDF to add one to your history.</p>
+    <a routerLink="/dashboard/resumes/upload">Analyze a PDF</a>
+  </div>
+}
+
+<dialog
+  #deleteDialog
+  class="delete-dialog"
+  aria-labelledby="delete-dialog-title"
+  aria-describedby="delete-dialog-description"
+  (cancel)="onDeleteDialogCancel($event)"
+>
+  <h2 id="delete-dialog-title">Delete resume?</h2>
+  <p id="delete-dialog-description">Are you sure you want to delete this resume from your history?</p>
+  @if (pendingDelete(); as pending) {
+    <p class="confirm-filename">{{ pending.original_filename || 'Resume PDF' }}</p>
+  }
+  <div class="dialog-actions">
+    <button class="button secondary" type="button" [disabled]="deletingId() !== null" (click)="cancelDelete()">Cancel</button>
+    <button class="button delete-confirm" type="button" [disabled]="deletingId() !== null" (click)="deleteConfirmed()">
+      {{ deletingId() !== null ? 'Deleting…' : 'Delete Resume' }}
+    </button>
+  </div>
+</dialog>

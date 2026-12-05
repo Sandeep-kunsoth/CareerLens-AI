@@ -1,0 +1,23 @@
+.page-heading { margin-bottom: 1.5rem; }
+.page-heading h1 { margin-top: 0.35rem; }
+.upload-panel { display: grid; gap: 0.8rem; }
+.upload-panel label { font-weight: 700; }
+.upload-panel input { max-width: 100%; }
+.file-name { color: var(--ink); }
+.upload-status { display: grid; gap: 0.3rem; }
+.results { display: grid; gap: 1rem; margin-top: 2rem; }
+.section-title { display: flex; justify-content: space-between; align-items: end; gap: 1rem; }
+.section-title h2, .result-block h2 { font-size: 1.3rem; }
+.result-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.result-grid h3 { margin: 0.25rem 0; }
+.result-block { min-width: 0; }
+.skill-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 0.75rem; padding: 0; list-style: none; }
+.skill-list li { display: grid; gap: 0.2rem; padding: 0.75rem; border-radius: 0.6rem; background: #f5f8f4; }
+.skill-list li span, .skill-list small { color: var(--muted); font-size: 0.85rem; }
+.category-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 0.75rem; }
+.category-grid > div { padding: 0.75rem; background: #f5f8f4; border-radius: 0.6rem; }
+.alert { padding: 0.8rem; border-radius: 0.5rem; background: #fff0ef; color: #8d2929; }
+@media (max-width: 600px) {
+  .section-title { align-items: flex-start; flex-direction: column; }
+  .result-grid { grid-template-columns: 1fr; }
+}

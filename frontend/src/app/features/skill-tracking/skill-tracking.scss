@@ -1,0 +1,14 @@
+.progress-summary { display: grid; gap: 0.6rem; margin-top: 1.5rem; }
+.progress-summary > div { display: flex; align-items: baseline; gap: 0.6rem; }
+.progress-summary strong { color: var(--accent); font-size: 1.7rem; }
+.progress-list { display: grid; gap: 0.8rem; margin-block: 2rem 1rem; }
+.progress-list h2 { font-size: 1.25rem; }
+.progress-item { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.progress-item h3 { margin: 0; font-size: 1rem; }
+.progress-item p { margin: 0; }
+.status { color: var(--accent); font-size: 0.8rem; text-transform: capitalize; }
+.progress-item small, .progress-summary small { color: var(--muted); }
+.alert { margin-top: 1rem; padding: 0.8rem; border-radius: 0.5rem; background: #fff0ef; color: #8d2929; }
+@media (max-width: 600px) {
+  .progress-item { align-items: flex-start; flex-direction: column; }
+}

@@ -1,0 +1,11 @@
+.page-heading h1 { margin-top: 0.35rem; }
+.match-controls { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-top: 1.5rem; }
+.results-list { display: grid; gap: 1rem; margin-top: 1.25rem; }
+.formula { color: var(--muted); }
+.formula p + p { margin-top: 0.65rem; }
+.warning, .alert { color: #8d2929; }
+.alert { margin-top: 1rem; padding: 0.8rem; border-radius: 0.5rem; background: #fff0ef; }
+.empty-state { margin-top: 1.25rem; }
+@media (max-width: 600px) {
+  .match-controls { align-items: flex-start; flex-direction: column; }
+}

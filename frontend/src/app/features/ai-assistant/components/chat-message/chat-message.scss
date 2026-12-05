@@ -1,0 +1,7 @@
+:host { display: block; }
+.message { width: min(100%, 48rem); padding: 1rem; border: 1px solid var(--border); border-radius: 0.9rem; background: var(--surface); }
+.user-message { margin-left: auto; border-color: #c6dbd0; background: var(--tint); }
+.message-role { margin: 0; color: var(--ink); font-size: 0.82rem; font-weight: 750; }
+.message-text { margin-top: 0.45rem; color: var(--ink); white-space: pre-wrap; overflow-wrap: anywhere; }
+.message-sources { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.75rem; font-size: 0.75rem; }
+.message-sources span { padding: 0.15rem 0.45rem; border-radius: 2rem; background: var(--canvas); }

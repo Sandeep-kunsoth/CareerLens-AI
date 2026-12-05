@@ -1,0 +1,93 @@
+<section class="page-heading">
+  <p class="eyebrow">RESUME INTELLIGENCE</p>
+  <h1>Analyze your resume</h1>
+  <p>Upload a PDF to extract skills and run the existing resume classifier.</p>
+</section>
+
+<section class="panel upload-panel" aria-label="PDF resume upload">
+  <label for="resume-file">Resume PDF</label>
+  <input
+    id="resume-file"
+    type="file"
+    accept=".pdf,application/pdf"
+    aria-describedby="file-guidance"
+    (change)="selectFile($event)"
+  >
+  <small id="file-guidance">PDF only, maximum 5 MB. Your account saves the analysis and detected skill mentions. The PDF and full extracted text are discarded.</small>
+  @if (selectedFile(); as file) {
+    <p class="file-name">Selected: {{ file.name }}</p>
+  }
+  @if (error()) {
+    <div class="alert" role="alert">{{ error() }}</div>
+  }
+  @if (uploading()) {
+    <div class="upload-status" aria-live="polite">
+      <span>Analyzing PDF…</span>
+      <progress [value]="uploadPercent()" max="100">{{ uploadPercent() }}%</progress>
+    </div>
+  }
+  <button class="button" type="button" [disabled]="!selectedFile() || uploading()" (click)="analyze()">
+    {{ uploading() ? 'Analyzing…' : 'Analyze resume' }}
+  </button>
+</section>
+
+@if (analysis(); as result) {
+  <section class="results" aria-labelledby="analysis-title">
+    <div class="section-title">
+      <div><p class="eyebrow">ANALYSIS RESULT</p><h2 id="analysis-title">{{ result.original_filename || 'Resume analysis' }}</h2></div>
+      <a routerLink="/dashboard/matching">Find matching roles</a>
+    </div>
+    <div class="result-grid">
+      <article class="panel">
+        <p class="eyebrow">PREDICTED CATEGORY</p>
+        <h3>{{ result.predicted_job_category }}</h3>
+        <p>Classifier output · model {{ result.model_version }}</p>
+      </article>
+      <article class="panel">
+        <p class="eyebrow">DOCUMENT</p>
+        <h3>{{ result.page_count }} pages</h3>
+        <p>{{ result.extracted_text_length }} characters analyzed</p>
+      </article>
+    </div>
+
+    <article class="panel result-block">
+      <h2>Extracted skills</h2>
+      @if (result.detected_skills.length) {
+        <ul class="skill-list">
+          @for (skill of result.detected_skills; track skill.name + skill.category) {
+            <li>
+              <strong>{{ skill.name }}</strong><span>{{ skill.category }}</span>
+              @for (evidence of skill.evidence; track evidence.start) {
+                <small>Evidence: “{{ evidence.text }}”</small>
+              }
+            </li>
+          }
+        </ul>
+      } @else {
+        <p>No skills were detected in this document.</p>
+      }
+    </article>
+
+    <article class="panel result-block">
+      <h2>Skill categories</h2>
+      @if (result.skill_categories | keyvalue; as categories) {
+        @if (categories.length) {
+          <div class="category-grid">
+            @for (category of categories; track category.key) {
+              <div><strong>{{ category.key }}</strong><p>{{ category.value.join(', ') }}</p></div>
+            }
+          </div>
+        } @else {
+          <p>No category groups were returned.</p>
+        }
+      }
+    </article>
+
+    @if (result.warnings.length) {
+      <article class="alert" role="status">
+        <strong>Analysis notes</strong>
+        <ul>@for (warning of result.warnings; track warning) { <li>{{ warning }}</li> }</ul>
+      </article>
+    }
+  </section>
+}

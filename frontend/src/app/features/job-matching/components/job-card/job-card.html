@@ -1,0 +1,34 @@
+<article class="panel job-card">
+  <div class="job-card-heading">
+    <div>
+      @if (result().job.is_synthetic) { <span class="demo-label">Synthetic demo job</span> }
+      <h2>{{ result().job.title }}</h2>
+      <p>{{ result().job.company }} · {{ result().job.location }} · {{ result().job.experience_level }}</p>
+    </div>
+    <div class="match-score">
+      <strong>{{ result().overall_match_score | number:'1.0-1' }}%</strong>
+      <span>compatibility</span>
+    </div>
+  </div>
+  <p>{{ result().explanation }}</p>
+  <div class="coverage-grid">
+    <div><span>Required coverage</span><strong>{{ result().required_skill_coverage | number:'1.0-0' }}%</strong></div>
+    @if (result().preferred_skill_coverage !== null) {
+      <div><span>Preferred coverage</span><strong>{{ result().preferred_skill_coverage | number:'1.0-0' }}%</strong></div>
+    }
+    @if (result().semantic_similarity_score !== null) {
+      <div><span>Semantic cosine similarity</span><strong>{{ result().semantic_similarity_score | number:'1.2-2' }}</strong></div>
+    }
+  </div>
+  <div class="skills-evidence">
+    <div><h3>Matched skills</h3><p>{{ result().matched_skills.length ? result().matched_skills.join(', ') : 'None returned' }}</p></div>
+    <div><h3>Missing skills</h3><p>{{ result().missing_skills.length ? result().missing_skills.join(', ') : 'None returned' }}</p></div>
+  </div>
+  <div class="skills-evidence">
+    <div><h3>Required skills</h3><p>{{ result().matched_required_skills.length }} matched · {{ result().missing_required_skills.length }} missing</p></div>
+    <div><h3>Preferred skills</h3><p>{{ result().matched_preferred_skills.length }} matched · {{ result().missing_preferred_skills.length }} missing</p></div>
+  </div>
+  @if (result().suggested_skills_to_learn.length) {
+    <div><h3>Suggested skills to learn</h3><p>{{ result().suggested_skills_to_learn.join(', ') }}</p></div>
+  }
+</article>

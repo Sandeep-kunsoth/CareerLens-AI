@@ -1,0 +1,22 @@
+.resume-list { display: grid; gap: 0.85rem; margin-top: 1.25rem; }
+.resume-item { display: grid; gap: 0.55rem; }
+.resume-item-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+.resume-item-heading h2 { min-width: 0; overflow-wrap: anywhere; font-size: 1.1rem; }
+.resume-metadata { margin: 0; }
+.delete-button { display: inline-grid; flex: 0 0 2.75rem; width: 2.75rem; min-height: 2.75rem; place-items: center; border: 1px solid var(--border); border-radius: 0.55rem; background: var(--surface); color: #a13737; cursor: pointer; }
+.delete-button:hover:not(:disabled) { background: #fff0ef; border-color: #d7a09c; }
+.delete-button:disabled { opacity: 0.55; cursor: wait; }
+.delete-button svg { width: 1.25rem; height: 1.25rem; }
+.success-message { margin-top: 1rem; color: var(--accent); font-weight: 650; }
+.delete-dialog { width: min(calc(100% - 2rem), 30rem); padding: 1.5rem; border: 1px solid var(--border); border-radius: 0.85rem; background: var(--surface); color: var(--ink); box-shadow: 0 1rem 3rem #14251d33; }
+.delete-dialog::backdrop { background: #14251d80; }
+.delete-dialog h2 { font-size: 1.25rem; }
+.delete-dialog p { margin-top: 0.75rem; }
+.delete-dialog .confirm-filename { overflow-wrap: anywhere; color: var(--ink); font-weight: 650; }
+.dialog-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
+.delete-confirm { border-color: #a13737 !important; background: #a13737 !important; }
+.delete-confirm:hover:not(:disabled) { background: #812b2b !important; }
+@media (max-width: 480px) {
+  .dialog-actions { flex-direction: column-reverse; }
+  .dialog-actions .button { width: 100%; }
+}

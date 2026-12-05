@@ -1,0 +1,44 @@
+{
+  "Programming Languages": [
+    "Python", "Java", "C", "C++", "C#", "JavaScript", "TypeScript"
+  ],
+  "Frontend Development": [
+    "HTML", "CSS", "Angular", "React", "Vue.js", "Next.js", "Svelte",
+    "Bootstrap", "Tailwind CSS"
+  ],
+  "Backend Development": [
+    "Node.js", "Express.js", "FastAPI", "Flask", "Django", "Spring Boot",
+    ".NET", "ASP.NET", "REST API", "GraphQL"
+  ],
+  "Databases": [
+    "MongoDB", "MySQL", "PostgreSQL", "SQLite", "Redis", "Elasticsearch",
+    "DynamoDB"
+  ],
+  "Machine Learning": [
+    "scikit-learn", "XGBoost", "LightGBM", "CatBoost", "MLflow"
+  ],
+  "Deep Learning": [
+    "TensorFlow", "PyTorch", "Keras", "JAX", "CNN"
+  ],
+  "Natural Language Processing": [
+    "spaCy", "NLTK", "Transformers", "Hugging Face", "BERT"
+  ],
+  "Computer Vision": [
+    "OpenCV", "YOLO"
+  ],
+  "Cloud Platforms": [
+    "AWS", "Azure", "Google Cloud", "S3", "EC2", "Lambda",
+    "Azure Functions", "BigQuery"
+  ],
+  "DevOps": [
+    "Docker", "Kubernetes", "Terraform", "Jenkins", "GitHub Actions",
+    "GitLab CI", "CI/CD", "Linux"
+  ],
+  "Data Analytics": [
+    "SQL", "NumPy", "Pandas", "Matplotlib", "Seaborn", "Power BI",
+    "Tableau", "Apache Spark", "PySpark", "Excel"
+  ],
+  "Software Engineering Tools": [
+    "Git", "GitHub", "Jira", "Postman", "pytest", "JUnit", "VS Code"
+  ]
+}

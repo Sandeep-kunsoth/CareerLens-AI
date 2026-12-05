@@ -1,0 +1,14 @@
+<h1>Profile</h1>
+<p>Your account details are loaded from your authenticated profile.</p>
+@if (error()) { <div class="alert" role="alert">{{ error() }}</div> }
+@if (profile(); as user) {
+  <section class="panel profile-card">
+    <img src="images/default-avatar.svg" alt="" width="72" height="72">
+    <div><p class="eyebrow">ACCOUNT</p><h2>{{ user.name }}</h2><p>{{ user.email }}</p></div>
+    <div><small>Created</small><p>{{ user.created_at | date:'mediumDate' }}</p></div>
+  </section>
+} @else if (loading()) {
+  <div class="panel" aria-live="polite">Loading profile…</div>
+} @else {
+  <div class="panel empty-state"><p>Profile details are unavailable right now.</p></div>
+}

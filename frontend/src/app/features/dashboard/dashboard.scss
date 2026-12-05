@@ -1,0 +1,25 @@
+.feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1rem; margin-top: 1.75rem; }
+.panel { color: var(--ink); text-decoration: none; }
+.panel:hover { border-color: var(--accent); }
+.dashboard-heading, .section-heading { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; }
+.dashboard-heading h1 { margin-top: 0.35rem; }
+.overview-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1rem; margin-top: 2rem; }
+.overview-card h2, .section-heading h2 { font-size: 1.2rem; }
+.overview-card { display: grid; align-content: start; gap: 0.45rem; }
+.ats-summary { display: grid; gap: 0.3rem; margin: 0; padding: 0; list-style: none; font-size: 0.82rem; }
+.ats-summary li { display: flex; justify-content: space-between; gap: 0.75rem; }
+.ats-issues { display: grid; gap: 0.3rem; margin: 0; padding-left: 1.2rem; font-size: 0.82rem; }
+.overview-card a { margin-top: 0.5rem; font-weight: 700; }
+.section-block { margin-top: 2.5rem; }
+.section-heading { margin-bottom: 1rem; }
+.section-heading .eyebrow { margin-bottom: 0.3rem; }
+.recommendation { display: grid; align-content: start; gap: 0.5rem; }
+.recommendation h3, .action-card h3 { margin: 0; font-size: 1.05rem; }
+.recommendation strong { color: var(--accent); }
+.action-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+.muted-panel { color: var(--muted); }
+.eyebrow { color: var(--accent); font-size: 0.7rem; font-weight: 800; letter-spacing: 0.1em; }
+@media (max-width: 680px) {
+  .dashboard-heading, .section-heading { align-items: flex-start; flex-direction: column; }
+  .overview-grid { grid-template-columns: 1fr; }
+}

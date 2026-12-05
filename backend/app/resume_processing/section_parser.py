@@ -1,0 +1,1 @@
+"""Section parser scaffold."""

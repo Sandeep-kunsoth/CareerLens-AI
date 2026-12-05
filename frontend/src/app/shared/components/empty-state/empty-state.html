@@ -1,0 +1,7 @@
+<div class="panel empty-state">
+  @if (image()) {
+    <img [src]="image()" alt="" width="64" height="64">
+  }
+  <p>{{ message() }}</p>
+  <ng-content />
+</div>

@@ -1,0 +1,10 @@
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 22rem); align-items: center; gap: 2rem; min-height: 25rem; }
+h1 { max-width: 15ch; font-size: clamp(2.5rem, 6vw, 4.5rem); letter-spacing: -0.055em; }
+p { max-width: 44ch; margin: 0.6rem 0 1rem; }
+.hero img { width: 100%; height: auto; }
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-top: 1.5rem; }
+.secondary-link { font-weight: 700; }
+@media (max-width: 650px) {
+  .hero { grid-template-columns: 1fr; gap: 1.5rem; }
+  .hero img { max-width: 22rem; }
+}

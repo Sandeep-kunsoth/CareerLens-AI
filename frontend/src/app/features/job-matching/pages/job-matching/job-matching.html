@@ -1,0 +1,45 @@
+<section class="page-heading">
+  <p class="eyebrow">EXPLAINABLE MATCHING</p>
+  <h1>Roles that fit your evidence</h1>
+  <p>Compatibility scores compare explicit resume skills with synthetic demonstration jobs. They are not hiring probabilities.</p>
+</section>
+
+@if (!analysis()) {
+  <div class="panel empty-state">
+    <img src="images/empty-jobs.svg" alt="" width="64" height="64">
+    <p>Analyze a resume before requesting job recommendations.</p>
+    <a class="button" routerLink="/dashboard/resumes/upload">Analyze a resume</a>
+  </div>
+} @else {
+  <section class="panel match-controls">
+    <div><strong>Current resume</strong><p>{{ analysis()?.original_filename || 'Analyzed PDF' }} · {{ analysis()?.normalized_skills?.length }} normalized skills</p></div>
+    <button class="button" type="button" [disabled]="loading()" (click)="runMatching()">
+      {{ loading() ? 'Finding matches…' : 'Find matching jobs' }}
+    </button>
+  </section>
+  @if (error()) { <div class="alert" role="alert">{{ error() }}</div> }
+
+  @if (results(); as response) {
+    <section class="results-list" aria-live="polite">
+      <a [routerLink]="['/dashboard/matching', response.id]">Open saved results</a>
+      <div class="panel formula">
+        <p><strong>Scoring:</strong> {{ response.scoring_formula }}</p>
+        @if (response.semantic_status === 'not_requested') {
+          <p>Semantic similarity was not requested because the resume-analysis response does not include resume text. Skill coverage is shown separately.</p>
+        } @else if (response.semantic_status === 'unavailable') {
+          <p>The semantic model is unavailable; the returned score uses the available matching evidence.</p>
+        } @else {
+          <p>Semantic similarity is reported separately as cosine similarity, not as a probability.</p>
+        }
+        @for (warning of response.warnings; track warning) { <p class="warning">{{ warning }}</p> }
+      </div>
+      @if (response.matches.length) {
+        @for (match of response.matches; track match.job.job_id) {
+          <app-job-card [result]="match" />
+        }
+      } @else {
+        <div class="panel empty-state"><p>No recommendations were returned for this resume.</p></div>
+      }
+    </section>
+  }
+}

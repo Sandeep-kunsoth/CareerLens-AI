@@ -1,0 +1,17 @@
+<h1>Saved matching results</h1>
+<p><a routerLink="/dashboard/matching">Back to job matching</a></p>
+@let state = result | async;
+@if (state?.results; as report) {
+  <p><a [routerLink]="['/dashboard/resumes', report.resume_id]">View analyzed resume</a></p>
+  <p>{{ report.scoring_formula }}</p>
+  @for (warning of report.warnings; track warning) { <p>{{ warning }}</p> }
+  @for (match of report.matches; track match.job.job_id) {
+    <app-job-card [result]="match" />
+  } @empty {
+    <p>No recommendations were returned for this resume.</p>
+  }
+} @else if (state?.error; as message) {
+  <p class="alert" role="alert">{{ message }}</p>
+} @else {
+  <p role="status">Loading matching results…</p>
+}

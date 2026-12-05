@@ -1,0 +1,7 @@
+<dialog #dialog (cancel)="cancelled.emit()">
+  <form method="dialog">
+    <p>{{ message() }}</p>
+    <button type="submit" (click)="cancelled.emit()">Cancel</button>
+    <button type="submit" (click)="confirmed.emit()">Confirm</button>
+  </form>
+</dialog>

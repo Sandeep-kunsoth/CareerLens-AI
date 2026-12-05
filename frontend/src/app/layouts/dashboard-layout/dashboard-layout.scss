@@ -1,0 +1,7 @@
+.dashboard-shell { display: grid; grid-template-columns: 13rem minmax(0, 1fr); flex: 1; }
+app-sidebar { padding: 1rem 0.75rem; border-right: 1px solid var(--border); }
+.content { width: 100%; }
+@media (max-width: 700px) {
+  .dashboard-shell { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
+  app-sidebar { padding: 0.5rem var(--gutter); border-right: 0; border-bottom: 1px solid var(--border); }
+}

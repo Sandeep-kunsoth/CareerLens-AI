@@ -1,0 +1,12 @@
+.topbar, .brand, nav { display: flex; align-items: center; }
+.topbar { justify-content: space-between; gap: 1rem; padding: 0.85rem var(--gutter); border-bottom: 1px solid var(--border); background: white; }
+.brand { gap: 0.65rem; font-weight: 750; color: var(--ink); }
+nav { gap: clamp(0.75rem, 3vw, 1.5rem); font-size: 0.9rem; }
+a { text-decoration: none; }
+a:hover { text-decoration: underline; }
+.user-label { color: var(--muted); }
+.text-button { padding: 0.3rem; border: 0; background: transparent; color: var(--accent); cursor: pointer; font: inherit; }
+@media (max-width: 520px) {
+  .user-label { display: none; }
+  nav { gap: 0.65rem; }
+}

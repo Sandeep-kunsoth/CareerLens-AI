@@ -1,0 +1,121 @@
+<section class="dashboard-heading">
+  <div>
+    <p class="eyebrow">YOUR CAREER WORKSPACE</p>
+    <h1>Good to see you, {{ user()?.name || 'there' }}</h1>
+    <p>Use your resume evidence to explore roles, skill gaps, and next steps.</p>
+  </div>
+</section>
+
+<section class="overview-grid" aria-label="Career overview">
+  <article class="panel overview-card">
+    <p class="eyebrow">RESUME ANALYSIS</p>
+    @if (workspace.resumeAnalysis(); as analysis) {
+      <h2>{{ analysis.predicted_job_category }}</h2>
+      <p>{{ analysis.normalized_skills.length }} normalized skills · {{ analysis.page_count }} pages</p>
+      <a routerLink="/dashboard/resumes/upload">Analyze another resume</a>
+    } @else {
+      <h2>Not analyzed yet</h2>
+      <p>Upload a PDF to see extracted skills and model output.</p>
+      <a routerLink="/dashboard/resumes/upload">Analyze a resume</a>
+    }
+  </article>
+
+  <article class="panel overview-card">
+    <p class="eyebrow">CAREER ROADMAP</p>
+    @if (workspace.roadmap(); as roadmap) {
+      <h2>{{ roadmap.target_job_title }}</h2>
+      @if (workspace.roadmapStatus(); as status) {
+        <p>{{ status.completed_skills }} of {{ status.total_skills }} skills self-reported complete</p>
+        <progress [value]="status.completion_percentage" max="100">
+          {{ status.completion_percentage }}%
+        </progress>
+      } @else {
+        <p>Roadmap saved and ready to continue.</p>
+      }
+      <a routerLink="/dashboard/roadmap">Continue roadmap</a>
+    } @else {
+      <h2>No roadmap yet</h2>
+      <p>Generate one for a target role to prioritize skill gaps.</p>
+      <a routerLink="/dashboard/roadmap">Create a roadmap</a>
+    }
+  </article>
+
+  <article class="panel overview-card">
+    <p class="eyebrow">ATS RESUME CHECKER</p>
+    @if (atsChecker.result(); as ats) {
+      @if (ats.overall_score !== null) {
+        <app-ats-score-gauge [score]="ats.overall_score" [compact]="true" />
+        <p>{{ ats.interpretation }}</p>
+        <ul class="ats-summary">
+          @for (category of ats.category_scores; track category.key) {
+            <li>
+              <span>{{ category.label }}</span>
+              @if (category.status === 'unavailable') {
+                <span>Unavailable</span>
+              } @else {
+                <span>{{ category.points_awarded }} / {{ category.weight }}</span>
+              }
+            </li>
+          }
+        </ul>
+        <p>{{ ats.issues.length }} issues detected by available checks.</p>
+        @if (ats.issues.length) {
+          <ul class="ats-issues">
+            @for (issue of ats.issues.slice(0, 3); track issue.id) {
+              <li>{{ issue.title }}</li>
+            }
+          </ul>
+        }
+        @if (ats.recommendations.length) {
+          <p><strong>Suggested next step:</strong> {{ ats.recommendations[0] }}</p>
+        }
+      } @else {
+        <h2>Score unavailable</h2>
+        <p>The available checks did not support a numeric score.</p>
+      }
+    } @else {
+      <h2>No score yet</h2>
+      <p>Analyze a PDF to see your evidence-based ATS readiness score.</p>
+    }
+    <a routerLink="/dashboard/ats-checker">Open ATS Resume Checker</a>
+  </article>
+</section>
+
+<section class="section-block">
+  <div class="section-heading">
+    <div><p class="eyebrow">FROM YOUR LATEST ANALYSIS</p><h2>Recommended roles</h2></div>
+    @if (workspace.jobMatches(); as matches) {
+      <a [routerLink]="['/dashboard/matching', matches.id]">View saved results</a>
+    } @else {
+      <a routerLink="/dashboard/matching">View matching</a>
+    }
+  </div>
+  @if (workspace.jobMatches(); as matches) {
+    @if (matches.matches.length) {
+      <div class="feature-grid">
+        @for (match of matches.matches.slice(0, 3); track match.job.job_id) {
+          <article class="panel recommendation">
+            <span class="demo-label">Synthetic demo job</span>
+            <h3>{{ match.job.title }}</h3>
+            <p>{{ match.job.company }} · {{ match.job.location }}</p>
+            <strong>{{ match.overall_match_score | number:'1.0-0' }}% compatibility</strong>
+            <p>{{ match.explanation }}</p>
+          </article>
+        }
+      </div>
+    } @else {
+      <p class="panel">No job matches were returned for this analysis.</p>
+    }
+  } @else {
+    <p class="panel muted-panel">Run job matching after analyzing a resume to see recommendations here.</p>
+  }
+</section>
+
+<section class="section-block">
+  <div class="section-heading"><div><p class="eyebrow">QUICK ACTIONS</p><h2>Keep moving</h2></div></div>
+  <div class="feature-grid">
+    <a class="panel action-card" routerLink="/dashboard/resumes/upload"><h3>Analyze a resume</h3><p>Extract skills and review the predicted category.</p></a>
+    <a class="panel action-card" routerLink="/dashboard/simulator"><h3>Try a what-if</h3><p>Explore hypothetical skill additions transparently.</p></a>
+    <a class="panel action-card" routerLink="/dashboard/skills"><h3>Track progress</h3><p>Update self-reported learning milestones.</p></a>
+  </div>
+</section>
