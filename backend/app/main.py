@@ -2,6 +2,7 @@ from contextlib import asynccontextmanager
 import logging
 
 from fastapi import FastAPI, Request
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from pymongo.errors import PyMongoError
 
@@ -23,11 +24,12 @@ from app.services.auth_service import validate_auth_settings
 
 logger = logging.getLogger(__name__)
 
+settings = get_settings()
+
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     del app
-    settings = get_settings()
     validate_auth_settings(settings)
     if settings.mongodb_storage_mode == "memory":
         logger.warning(
@@ -55,6 +57,21 @@ app = FastAPI(
     version="0.1.0",
     description="CareerLens AI authentication and career workspace API.",
     lifespan=lifespan,
+)
+
+cors_origins = []
+for origin in settings.cors_origins.split(","):
+    origin = origin.strip().rstrip("/")
+    if origin:
+        if not origin.startswith(("http://", "https://")):
+            origin = f"https://{origin}"
+        cors_origins.append(origin)
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=cors_origins,
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 
 

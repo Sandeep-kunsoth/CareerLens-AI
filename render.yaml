@@ -1,0 +1,46 @@
+services:
+  - type: web
+    name: careerlens-ai-api
+    runtime: python
+    plan: free
+    buildCommand: pip install -r backend/requirements.txt
+    startCommand: cd backend && uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: MONGODB_URL
+        sync: false
+      - key: MONGODB_DATABASE
+        value: careerlens_ai
+      - key: MONGODB_STORAGE_MODE
+        value: mongo
+      - key: CORS_ORIGINS
+        sync: false
+      - key: AUTH_JWT_SECRET
+        generateValue: true
+      - key: AI_PROVIDER
+        value: groq
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GROQ_MODEL
+        value: openai/gpt-oss-20b
+      - key: GROQ_TIMEOUT_SECONDS
+        value: 30
+
+  - type: web
+    name: careerlens-ai-web
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm ci && npm run build:render
+    staticPublishPath: dist/careerlens-ai/browser
+    envVars:
+      - key: BACKEND_URL
+        fromService:
+          type: web
+          name: careerlens-ai-api
+          property: host
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html

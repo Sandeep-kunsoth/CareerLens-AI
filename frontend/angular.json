@@ -60,6 +60,14 @@
                   "with": "src/environments/environment.development.ts"
                 }
               ]
+            },
+            "render": {
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": ".render/environment.ts"
+                }
+              ]
             }
           },
           "defaultConfiguration": "production"

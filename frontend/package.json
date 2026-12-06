@@ -5,6 +5,7 @@
   "scripts": {
     "start": "ng serve",
     "build": "ng build",
+    "build:render": "node scripts/render-build.mjs && ng build --configuration production,render",
     "test": "vitest run"
   },
   "engines": {

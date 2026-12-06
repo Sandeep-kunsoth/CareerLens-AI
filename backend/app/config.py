@@ -29,6 +29,7 @@ class Settings(BaseSettings):
     mongodb_server_selection_timeout_ms: int = 10000
     mongodb_connect_timeout_ms: int = 10000
     mongodb_storage_mode: Literal["mongo", "memory"] = "mongo"
+    cors_origins: str = "http://localhost:4200"
     auth_jwt_secret: SecretStr | None = None
     auth_access_token_minutes: int = Field(default=30, ge=1, le=1440)
     auth_jwt_issuer: str = "careerlens-ai"
