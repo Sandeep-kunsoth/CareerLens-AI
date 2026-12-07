@@ -1,7 +1,7 @@
 from unittest.mock import MagicMock
 
 import pytest
-from pymongo.errors import DuplicateKeyError, ServerSelectionTimeoutError
+from pymongo.errors import DuplicateKeyError, OperationFailure, ServerSelectionTimeoutError
 
 from app.config import Settings
 from app.database import mongodb
@@ -36,3 +36,19 @@ def test_ping_reports_the_tls_failure_without_connection_details() -> None:
         mongodb.verify_database(database)
     assert str(error.value) == "MongoDB TLS handshake failed."
     database.client.admin.command.assert_called_once_with("ping")
+
+
+@pytest.mark.parametrize(
+    ("code", "details"),
+    [(18, "driver diagnostic"), (8000, "bad auth : authentication failed: driver diagnostic")],
+)
+def test_ping_reports_authentication_failure_without_connection_details(
+    code: int, details: str,
+) -> None:
+    database = MagicMock()
+    database.client.admin.command.side_effect = OperationFailure(details, code=code)
+
+    with pytest.raises(mongodb.MongoDatabaseUnavailable) as error:
+        mongodb.verify_database(database)
+
+    assert str(error.value) == "MongoDB rejected authentication."

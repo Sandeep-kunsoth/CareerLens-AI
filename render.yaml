@@ -9,12 +9,9 @@ services:
     envVars:
       - key: PYTHON_VERSION
         value: 3.12.8
+      # The backend defaults to careerlens_ai and mongo. Keep overrides in Render.
       - key: MONGODB_URL
         sync: false
-      - key: MONGODB_DATABASE
-        value: careerlens_ai
-      - key: MONGODB_STORAGE_MODE
-        value: mongo
       - key: CORS_ORIGINS
         sync: false
       - key: AUTH_JWT_SECRET
@@ -39,7 +36,7 @@ services:
         fromService:
           type: web
           name: careerlens-ai-api
-          property: host
+          envVarKey: RENDER_EXTERNAL_URL
     routes:
       - type: rewrite
         source: /*

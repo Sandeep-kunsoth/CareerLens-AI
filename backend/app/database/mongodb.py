@@ -51,7 +51,9 @@ def verify_database(database: Database) -> None:
     except PyMongoError as exc:
         # Driver details can include connection configuration. Expose only the category.
         details = str(exc).lower()
-        if isinstance(exc, OperationFailure) and exc.code == 18:
+        if isinstance(exc, OperationFailure) and (
+            exc.code == 18 or "authentication failed" in details
+        ):
             reason = "MongoDB rejected authentication."
         elif "certificate_verify_failed" in details:
             reason = "MongoDB TLS certificate verification failed."
